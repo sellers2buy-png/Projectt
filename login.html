@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in – FindMe</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <div class="auth">
+    <!-- Brand panel -->
+    <aside class="auth-art">
+      <a class="auth-logo" href="index.html"><img src="images/logo.png" alt="FindMe"></a>
+      <div>
+        <h2>Your next home is <span>one login away.</span></h2>
+        <p>Save the homes you love, compare them side by side and contact owners directly.</p>
+        <ul class="auth-points">
+          <li>Save unlimited favorite properties</li>
+          <li>See owner contact details</li>
+          <li>Free for buyers and renters</li>
+        </ul>
+      </div>
+      <small style="color:#aab6cf">© FindMe · Rent or Buy Your Perfect Home</small>
+    </aside>
+
+    <!-- Form -->
+    <main class="auth-form-wrap">
+      <div class="auth-card">
+        <a class="back-home" href="index.html">← Back to home</a>
+        <h1>Welcome back</h1>
+        <p class="sub">Log in to continue your home search.</p>
+
+        <div class="alert error" id="alert" role="alert"></div>
+        <div class="alert success" id="notice" role="status"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <div class="input-wrap"><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+            <div class="err" id="err-email"></div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="toggle-pw" data-target="password">Show</button>
+            </div>
+            <div class="err" id="err-password"></div>
+          </div>
+          <div class="row-between">
+            <label><input type="checkbox" id="remember"> Remember me</label>
+            <a href="#" id="forgot">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+
+        <p class="switch">New to FindMe? <a href="register.html">Create an account</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth-forms.js"></script>
+  <script>
+    initLogin();
+  </script>
+</body>
+</html>

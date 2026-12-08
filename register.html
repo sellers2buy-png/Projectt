@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up – FindMe</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <div class="auth">
+    <aside class="auth-art">
+      <a class="auth-logo" href="index.html"><img src="images/logo.png" alt="FindMe"></a>
+      <div>
+        <h2>Join FindMe and <span>start exploring.</span></h2>
+        <p>Create a free account in under a minute and unlock saved homes and owner contacts.</p>
+        <ul class="auth-points">
+          <li>Houses, apartments and rooms across Nepal</li>
+          <li>Save and revisit your favorites any time</li>
+          <li>No fees to browse or contact owners</li>
+        </ul>
+      </div>
+      <small style="color:#aab6cf">© FindMe · Rent or Buy Your Perfect Home</small>
+    </aside>
+
+    <main class="auth-form-wrap">
+      <div class="auth-card">
+        <a class="back-home" href="index.html">← Back to home</a>
+        <h1>Create your account</h1>
+        <p class="sub">It's free and takes less than a minute.</p>
+
+        <div class="alert error" id="alert" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <div class="input-wrap"><input id="name" type="text" placeholder="Your full name" autocomplete="name"></div>
+            <div class="err" id="err-name"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <div class="input-wrap"><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+              <div class="err" id="err-email"></div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <div class="input-wrap"><input id="phone" type="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
+              <div class="err" id="err-phone"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+              <button type="button" class="toggle-pw" data-target="password">Show</button>
+            </div>
+            <div class="err" id="err-password"></div>
+          </div>
+          <div class="form-group">
+            <label for="confirm">Confirm password</label>
+            <div class="input-wrap"><input id="confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password"></div>
+            <div class="err" id="err-confirm"></div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth-forms.js"></script>
+  <script>
+    initRegister();
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties – FindMe</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="listings">
+  <div id="site-nav"></div>
+
+  <header class="page-head">
+    <div class="container">
+      <h1 id="page-title">All properties</h1>
+      <p>Houses and apartments for sale, rooms and flats for rent across Nepal.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div class="tabs" id="tabs">
+        <button class="tab" data-type="">All</button>
+        <button class="tab" data-type="sale">Buy</button>
+        <button class="tab" data-type="rent">Rent</button>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="f-q">Search</label>
+          <input id="f-q" type="text" placeholder="Title or location">
+        </div>
+        <div class="field">
+          <label for="f-cat">Property type</label>
+          <select id="f-cat">
+            <option value="">Any</option>
+            <option value="house">House</option>
+            <option value="apartment">Apartment</option>
+            <option value="room">Room</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-city">City</label>
+          <select id="f-city"><option value="">All cities</option></select>
+        </div>
+        <div class="field">
+          <label for="f-sort">Sort by</label>
+          <select id="f-sort">
+            <option value="new">Newest</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-bar">
+      <span><strong id="count">0</strong> properties found</span>
+      <button class="btn btn-outline btn-sm" id="reset">Reset filters</button>
+    </div>
+
+    <div class="grid" id="results" style="margin-bottom:80px"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const state = { type: '', category: '', city: '', q: '', sort: 'new' };
+    const params = new URLSearchParams(location.search);
+    state.type = params.get('type') || '';
+    state.category = params.get('category') || '';
+    state.q = params.get('q') || '';
+
+    const $ = id => document.getElementById(id);
+    CITIES.forEach(c => $('f-city').insertAdjacentHTML('beforeend', `<option>${c}</option>`));
+    $('f-q').value = state.q;
+    $('f-cat').value = state.category;
+
+    function apply() {
+      let list = LISTINGS.filter(p =>
+        (!state.type || p.type === state.type) &&
+        (!state.category || p.category === state.category) &&
+        (!state.city || p.city === state.city) &&
+        (!state.q || (p.title + ' ' + p.location + ' ' + p.city).toLowerCase().includes(state.q.toLowerCase()))
+      );
+      if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
+      if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
+      if (state.sort === 'new') list.sort((a, b) => b.id - a.id);
+
+      $('count').textContent = list.length;
+      $('results').innerHTML = list.length
+        ? list.map(propertyCard).join('')
+        : `<div class="empty"><div class="big">🔎</div><h3>No properties match your filters</h3><p>Try a different city or reset the filters.</p></div>`;
+
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.type === state.type));
+      $('page-title').textContent =
+        state.type === 'sale' ? 'Properties for sale' :
+        state.type === 'rent' ? 'Properties for rent' : 'All properties';
+    }
+
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { state.type = t.dataset.type; apply(); }));
+    $('f-q').addEventListener('input', e => { state.q = e.target.value; apply(); });
+    $('f-cat').addEventListener('change', e => { state.category = e.target.value; apply(); });
+    $('f-city').addEventListener('change', e => { state.city = e.target.value; apply(); });
+    $('f-sort').addEventListener('change', e => { state.sort = e.target.value; apply(); });
+    $('reset').addEventListener('click', () => {
+      Object.assign(state, { type: '', category: '', city: '', q: '', sort: 'new' });
+      $('f-q').value = ''; $('f-cat').value = ''; $('f-city').value = ''; $('f-sort').value = 'new';
+      apply();
+    });
+
+    // Highlight the right nav link
+    document.body.dataset.page = state.type === 'sale' ? 'buy' : state.type === 'rent' ? 'rent' : 'listings';
+    apply();
+  </script>
+</body>
+</html>

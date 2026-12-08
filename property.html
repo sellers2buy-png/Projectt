@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property – FindMe</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="property">
+  <div id="site-nav"></div>
+
+  <main class="container" id="content"></main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const p = LISTINGS.find(l => l.id === id);
+    const root = document.getElementById('content');
+
+    if (!p) {
+      root.innerHTML = `<div class="empty" style="padding:120px 0"><div class="big">🏚️</div>
+        <h2>Property not found</h2><p style="margin:10px 0 24px">It may have been removed.</p>
+        <a class="btn btn-primary" href="listings.html">Browse all properties</a></div>`;
+    } else {
+      document.title = p.title + ' – FindMe';
+      const user = Auth.current();
+      const saved = Favs.has(p.id);
+      const catLabel = { house: 'House', apartment: 'Apartment', room: 'Room' }[p.category];
+      const similar = LISTINGS.filter(l => l.id !== p.id && l.type === p.type && l.category === p.category).slice(0, 3);
+      const initials = p.owner.split(' ').map(w => w[0]).join('').slice(0, 2);
+
+      // Different content for logged-in vs logged-out visitors
+      const contactBlock = user
+        ? `<div class="contact-line">
+             <span>📞 <a href="tel:${p.phone.replace(/[^+\d]/g, '')}">${p.phone}</a></span>
+             <span>✉️ <a href="mailto:hello@findme.com.np?subject=Enquiry: ${encodeURIComponent(p.title)}">Send an email enquiry</a></span>
+           </div>
+           <a class="btn btn-primary btn-block" href="tel:${p.phone.replace(/[^+\d]/g, '')}">Call owner</a>`
+        : `<div class="lock">🔒 Log in to see the owner's phone number and send an enquiry.</div>
+           <a class="btn btn-primary btn-block" href="login.html?next=${encodeURIComponent('property.html?id=' + p.id)}">Log in to contact</a>
+           <a class="btn btn-outline btn-block" href="register.html">Create free account</a>`;
+
+      root.innerHTML = `
+      <div style="padding-top:26px;font-size:14px;color:var(--muted)">
+        <a href="index.html">Home</a> › <a href="listings.html?type=${p.type}">${p.type === 'sale' ? 'Buy' : 'Rent'}</a> › ${catLabel}
+      </div>
+      <div class="detail">
+        <div>
+          <div class="detail-img">${imgTag(p)}</div>
+          <h1>${p.title}</h1>
+          <div class="loc" style="font-size:16px">📍 ${p.location}, ${p.city}, Nepal</div>
+
+          <div class="facts">
+            <div class="fact"><b>${p.category === 'room' ? 'Room' : p.beds}</b><span>${p.category === 'room' ? 'Type' : 'Bedrooms'}</span></div>
+            <div class="fact"><b>${p.baths}</b><span>Bathrooms</span></div>
+            <div class="fact"><b>${p.area.toLocaleString()}</b><span>${p.areaUnit}</span></div>
+            <div class="fact"><b>${catLabel}</b><span>${p.type === 'sale' ? 'For sale' : 'For rent'}</span></div>
+          </div>
+
+          <h3 class="sub">About this property</h3>
+          <p class="desc">${p.description}</p>
+
+          <h3 class="sub">Features</h3>
+          <div class="chips">${p.features.map(f => `<span class="chip">${f}</span>`).join('')}</div>
+        </div>
+
+        <aside class="side-card">
+          <div class="price">${formatPrice(p)}</div>
+          <span class="badge ${p.type}" style="position:static;display:inline-block">${p.type === 'sale' ? 'For Sale' : 'For Rent'}</span>
+          <div class="owner">
+            <span class="avatar">${initials}</span>
+            <div><b>${p.owner}</b><small>Listed by owner</small></div>
+          </div>
+          ${contactBlock}
+          <button class="btn btn-outline btn-block" id="save-btn" style="margin-top:10px">${saved ? '♥ Saved' : '♡ Save property'}</button>
+        </aside>
+      </div>
+
+      ${similar.length ? `
+      <h2 style="margin-bottom:22px">Similar properties</h2>
+      <div class="grid" style="margin-bottom:80px">${similar.map(propertyCard).join('')}</div>` : ''}`;
+
+      document.getElementById('save-btn').addEventListener('click', () => {
+        if (!user) {
+          toast('Please log in to save properties');
+          setTimeout(() => (location.href = 'login.html?next=' + encodeURIComponent('property.html?id=' + p.id)), 900);
+          return;
+        }
+        const on = Favs.toggle(p.id);
+        document.getElementById('save-btn').textContent = on ? '♥ Saved' : '♡ Save property';
+        toast(on ? 'Saved to your favorites' : 'Removed from favorites');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved homes – FindMe</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="saved">
+  <div id="site-nav"></div>
+
+  <header class="page-head">
+    <div class="container">
+      <h1>Your saved homes</h1>
+      <p id="sub">Properties you have saved to review later.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="results" style="margin:-40px 0 80px;position:relative;z-index:4"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Page is only for logged-in users
+    if (!Auth.current()) {
+      location.replace('login.html?next=saved.html');
+    }
+
+    function renderSaved() {
+      const ids = Favs.all();
+      const list = LISTINGS.filter(p => ids.includes(p.id));
+      document.getElementById('sub').textContent =
+        `${list.length} saved ${list.length === 1 ? 'property' : 'properties'}`;
+      document.getElementById('results').innerHTML = list.length
+        ? list.map(propertyCard).join('')
+        : `<div class="empty" style="background:#fff;border-radius:20px;box-shadow:var(--shadow)">
+             <div class="big">♡</div><h3>Nothing saved yet</h3>
+             <p style="margin:8px 0 22px">Tap the heart on any property to save it here.</p>
+             <a class="btn btn-primary" href="listings.html">Browse properties</a></div>`;
+    }
+    renderSaved();
+  </script>
+</body>
+</html>

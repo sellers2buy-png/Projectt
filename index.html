@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindMe – Rent or Buy Your Perfect Home in Nepal</title>
+  <meta name="description" content="Browse new houses and apartments for sale and rooms for rent across Nepal.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-nav"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="pill"><i></i> New listings added every week</span>
+        <h1>Find a place that feels like <span>home</span>.</h1>
+        <p class="lead">Browse new houses and apartments for sale, and rooms for rent, across Kathmandu, Pokhara, Chitwan and beyond.</p>
+
+        <form class="search-box" id="hero-search">
+          <div class="field">
+            <label for="s-type">I want to</label>
+            <select id="s-type">
+              <option value="sale">Buy</option>
+              <option value="rent">Rent</option>
+              <option value="">Buy or Rent</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-cat">Property type</label>
+            <select id="s-cat">
+              <option value="">Any</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="room">Room</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-q">Location</label>
+            <input id="s-q" type="text" placeholder="e.g. Pokhara, Lalitpur">
+          </div>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div><strong id="stat-total">0</strong><span>Active listings</span></div>
+        <div><strong id="stat-cities">0</strong><span>Cities covered</span></div>
+        <div><strong id="stat-sale">0</strong><span>Homes for sale</span></div>
+        <div><strong id="stat-rent">0</strong><span>Places for rent</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Browse by type</p>
+        <h2>What are you looking for?</h2>
+        <p>Whether you are buying your first home or just need a room near campus, start here.</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat cat-buy" href="listings.html?type=sale&category=house">
+          <span class="ico">🏡</span>
+          <div><h3>Houses to Buy</h3><p>Villas, family homes and heritage houses</p></div>
+        </a>
+        <a class="cat cat-apt" href="listings.html?category=apartment">
+          <span class="ico">🏢</span>
+          <div><h3>Apartments</h3><p>Buy or rent flats in the city centre</p></div>
+        </a>
+        <a class="cat cat-room" href="listings.html?category=room">
+          <span class="ico">🛏️</span>
+          <div><h3>Rooms for Rent</h3><p>Affordable rooms for students and professionals</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Featured</p>
+        <h2>Newest on FindMe</h2>
+        <p>Hand-picked homes and rooms available right now.</p>
+      </div>
+      <div class="grid" id="featured"></div>
+      <div style="text-align:center;margin-top:40px">
+        <a class="btn btn-navy" href="listings.html">View all properties →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three simple steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">🔍</div><h3>Search</h3><p>Filter by location, price and property type to see only what fits you.</p></div>
+        <div class="step"><div class="num">♥</div><h3>Save your favorites</h3><p>Create a free account to save homes and compare them later.</p></div>
+        <div class="step"><div class="num">📞</div><h3>Contact the owner</h3><p>Log in to see the owner's contact details and arrange a visit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (changes when logged in) -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta" id="cta"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Hero search → listings page with filters in the URL
+    document.getElementById('hero-search').addEventListener('submit', e => {
+      e.preventDefault();
+      const params = new URLSearchParams();
+      const type = document.getElementById('s-type').value;
+      const cat = document.getElementById('s-cat').value;
+      const q = document.getElementById('s-q').value.trim();
+      if (type) params.set('type', type);
+      if (cat) params.set('category', cat);
+      if (q) params.set('q', q);
+      location.href = 'listings.html?' + params.toString();
+    });
+
+    // Stats
+    const count = (id, n) => (document.getElementById(id).textContent = n);
+    count('stat-total', LISTINGS.length);
+    count('stat-cities', CITIES.length);
+    count('stat-sale', LISTINGS.filter(l => l.type === 'sale').length);
+    count('stat-rent', LISTINGS.filter(l => l.type === 'rent').length);
+
+    // Featured: 3 sale + 3 rent
+    const featured = [
+      ...LISTINGS.filter(l => l.type === 'sale').slice(0, 3),
+      ...LISTINGS.filter(l => l.type === 'rent').slice(0, 3)
+    ];
+    document.getElementById('featured').innerHTML = featured.map(propertyCard).join('');
+
+    // CTA differs for logged-in users
+    const user = Auth.current();
+    document.getElementById('cta').innerHTML = user
+      ? `<h2>Welcome back, ${user.name.split(' ')[0]} 👋</h2>
+         <p>You have ${Favs.all().length} saved ${Favs.all().length === 1 ? 'property' : 'properties'}. Pick up where you left off.</p>
+         <a class="btn btn-primary" href="saved.html">View saved homes</a>`
+      : `<h2>Ready to find your next home?</h2>
+         <p>Create a free account to save properties and contact owners directly.</p>
+         <a class="btn btn-primary" href="register.html">Create free account</a>`;
+  </script>
+</body>
+</html>
